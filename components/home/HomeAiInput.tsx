@@ -52,6 +52,12 @@ export default function HomeAiInput({
     isMicrophoneAvailable,
   } = useSpeechRecognition();
 
+  // Fix hydration mismatch by only rendering browser-dependent UI on client
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   useEffect(() => {
     if (transcript) {
       setValue(transcript);
@@ -307,7 +313,7 @@ export default function HomeAiInput({
             isMultiLine ? `rounded-2xl` : `rounded-full`,
           )}
         >
-          {value.trim() || !browserSupportsSpeechRecognition ? (
+          {value.trim() || !isClient || !browserSupportsSpeechRecognition ? (
             <button
               type="button"
               onClick={enhancePrompt}

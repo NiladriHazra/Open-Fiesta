@@ -21,7 +21,7 @@ import AuthModal from '@/components/modals/AuthModal';
 import { cn } from '@/lib/utils'
 import ThreadSidebar from '@/components/chat/ThreadSidebar'
 import HomeAiInput from '@/components/home/HomeAiInput'
-import { fetchThreads, createThread as createThreadDb, addMessage as addMessageDb, deleteThread as deleteThreadDb } from '@/lib/db'
+import { fetchThreads, createThread, addMessage as addMessageDb, deleteThread as deleteThreadDb } from '@/lib/db'
 import { createChatActions } from '@/lib/chatActions'
 import { ToastContainer, toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
@@ -267,7 +267,7 @@ export default function OpenFiestaChat() {
         createdThreadTemp = createdLocal
       } else if (user?.id) {
         try {
-          const created = await createThreadDb({
+          const created = await createThread({
             userId: user.id,
             title: newTitle,
             projectId: activeProjectId || null,
@@ -485,7 +485,7 @@ export default function OpenFiestaChat() {
                 return
               }
               try {
-                const created = await createThreadDb({
+                const created = await createThread({
                   userId: user.id,
                   title: 'New Chat',
                   projectId: activeProjectId || null,
